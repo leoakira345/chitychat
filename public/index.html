@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chitty Chatt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Chitty Chatt</h1>
+            <div class="user-info">
+                <span id="current-username">Guest</span>
+                <button id="change-username-btn">Change Username</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="my-id-section">
+                    <span id="my-user-id-display">My ID: Loading...</span>
+                </div>
+                <button id="add-friend-btn" class="sidebar-btn">Add Friend</button>
+                
+                <div class="sidebar-section">
+                    <h3>Friends</h3>
+                    <ul id="friends-list">
+                        <li>No friends yet.</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Friend Requests</h3>
+                    <ul id="friend-requests-list">
+                        <li>No pending requests.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="chat-panel">
+                <div class="chat-header-panel">
+                    <h2 id="chat-header-title">Public Chat</h2>
+                    <button id="public-chat-btn" class="sidebar-btn">Public Chat</button>
+                </div>
+                <div class="chat-area">
+                    <ul id="messages"></ul>
+                    <div id="typing-indicator"></div>
+                </div>
+
+                <form id="message-form" class="message-input-area">
+                    <input id="message-input" autocomplete="off" placeholder="Type a message..." />
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Friend Search Modal -->
+    <div id="friend-search-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="close-search-modal">&times;</span>
+            <h2>Add Friend</h2>
+            <div class="search-input-area">
+                <input type="text" id="search-user-input" placeholder="Enter User ID" />
+                <button id="search-user-btn">Search</button>
+            </div>
+            <div id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Socket.IO client library -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
